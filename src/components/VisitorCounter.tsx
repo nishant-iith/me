@@ -22,37 +22,43 @@ export default function VisitorCounter() {
 
   useEffect(() => {
     const controller = new AbortController();
-    
+
     const fetchViews = async () => {
       try {
+        // Show the current count straight away, then record this visit in the
+        // background. The increment writes several KV keys, so waiting on it
+        // only delayed the number being on screen.
         const hasIncremented = sessionStorage.getItem('view-incremented');
-        
+
+        const getRes = await fetch(`${WORKER_URL}/api/views`, {
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal
+        });
+
+        if (!getRes.ok) {
+          throw new Error('Failed to fetch');
+        }
+
+        const data: ViewResponse = await getRes.json();
+        setCount(data.views);
+
         if (!hasIncremented) {
-          const incrementRes = await fetch(`${WORKER_URL}/api/views/increment`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal
-          });
-          
-          if (incrementRes.ok) {
-            const data: ViewResponse = await incrementRes.json();
-            setCount(data.views);
-            sessionStorage.setItem('view-incremented', 'true');
-          } else {
-            throw new Error('Failed to increment');
-          }
-        } else {
-          const getRes = await fetch(`${WORKER_URL}/api/views`, {
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal
-          });
-          
-          if (getRes.ok) {
-            const data: ViewResponse = await getRes.json();
-            setCount(data.views);
-          } else {
-            throw new Error('Failed to fetch');
-          }
+          sessionStorage.setItem('view-incremented', 'true');
+          void (async () => {
+            try {
+              const incrementRes = await fetch(`${WORKER_URL}/api/views/increment`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                keepalive: true
+              });
+              if (incrementRes.ok) {
+                const incremented: ViewResponse = await incrementRes.json();
+                setCount(incremented.views);
+              }
+            } catch {
+              // Counting a view is best effort; the displayed count is enough.
+            }
+          })();
         }
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return;
