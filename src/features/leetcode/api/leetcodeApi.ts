@@ -1,20 +1,22 @@
 import axios from 'axios';
 import { LeetCodeData } from '../types';
-import { cacheUtils, requestDeduplicator, apiRateLimiter } from '../../../utils/cacheUtils';
+import { cacheUtils, requestDeduplicator } from '../../../utils/cacheUtils';
 
 export const LEETCODE_USERNAME = 'Nishant-iith';
 const CACHE_KEY = `leetcode_stats_${LEETCODE_USERNAME}`;
 const REQUEST_KEY = 'leetcode_api_request';
 
+// Stats come from our own cached Pages Function (/api/stats), which proxies
+// alfa-leetcode-api and keeps the JSON at the edge for 10 minutes.
+const STATS_API = import.meta.env.VITE_STATS_API_URL ?? '/api/stats';
+
 const fetchLeetCodeData = async (username: string): Promise<LeetCodeData> => {
-    // Serialize requests to avoid hitting rate limits
-    const calendarRes = await apiRateLimiter.throttle(async () => {
-        return axios.get(`https://alfa-leetcode-api.onrender.com/${username}/calendar`);
-    });
-    
-    const solvedRes = await apiRateLimiter.throttle(async () => {
-        return axios.get(`https://alfa-leetcode-api.onrender.com/${username}/solved`);
-    });
+    // Both endpoints are served from the edge cache, so fetch them together
+    // instead of spacing them out for the rate-limited upstream.
+    const [calendarRes, solvedRes] = await Promise.all([
+        axios.get(`${STATS_API}?route=leetcode/calendar&user=${encodeURIComponent(username)}`),
+        axios.get(`${STATS_API}?route=leetcode/solved&user=${encodeURIComponent(username)}`)
+    ]);
 
     const calendar = calendarRes.data.submissionCalendar ? JSON.parse(calendarRes.data.submissionCalendar) : {};
     const contributions = Object.entries(calendar).map(([ts, count]) => ({
