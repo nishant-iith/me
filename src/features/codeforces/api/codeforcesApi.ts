@@ -6,6 +6,10 @@ export const CODEFORCES_USERNAME = 'so-called-iitian';
 const CACHE_KEY = `codeforces_data_${CODEFORCES_USERNAME}`;
 const REQUEST_KEY = 'codeforces_api_request';
 
+// Stats come from our own cached Pages Function (/api/stats), which proxies the
+// Codeforces API and keeps the JSON at the edge for 10 minutes.
+const STATS_API = import.meta.env.VITE_STATS_API_URL ?? '/api/stats';
+
 interface CodeforcesSubmission {
     creationTimeSeconds: number;
     verdict?: string;
@@ -40,8 +44,8 @@ interface ContributionEntry {
 const fetchCodeforcesData = async (username: string): Promise<CodeforcesData> => {
     return apiRateLimiter.throttle(async () => {
         const [statusRes, infoRes] = await Promise.all([
-            axios.get<CodeforcesStatusResponse>(`https://codeforces.com/api/user.status?handle=${username}&from=1&count=10000`),
-            axios.get<CodeforcesInfoResponse>(`https://codeforces.com/api/user.info?handles=${username}`)
+            axios.get<CodeforcesStatusResponse>(`${STATS_API}?route=codeforces/status&user=${encodeURIComponent(username)}`),
+            axios.get<CodeforcesInfoResponse>(`${STATS_API}?route=codeforces/info&user=${encodeURIComponent(username)}`)
         ]);
 
         let contributions: ContributionEntry[] = [];
