@@ -4,9 +4,10 @@ interface HashnodeEdge {
     node: HashnodePost;
 }
 
-// Blog API requests are proxied through our Cloudflare Worker
-// The Hashnode token is stored server-side as a Worker secret — never exposed to the client
-const BLOG_PROXY_API = import.meta.env.VITE_BLOG_PROXY_URL ?? 'https://blog-proxy.iith-nishant.workers.dev';
+// Blog requests go to our own cached Pages Function (/api/blog), which reads the
+// publication's public RSS feed and caches it at the edge for 5 minutes.
+// The old standalone blog-proxy Worker is no longer called from the client.
+const BLOG_PROXY_API = import.meta.env.VITE_BLOG_PROXY_URL ?? '/api/blog';
 
 export const blogApi = {
     getPosts: async (host: string, first: number = 10): Promise<HashnodePost[]> => {
