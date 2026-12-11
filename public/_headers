@@ -4,3 +4,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://blog-proxy.iith-nishant.workers.dev https://github-contributions-api.jogruber.de https://alfa-leetcode-api.onrender.com https://codeforces.com https://view-counter.iith-nishant.workers.dev https://chatbot-api.iith-nishant.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';
+
+# Vite content-hashes every file under /assets, so a given filename never
+# changes content. Let the browser keep those for a year instead of
+# revalidating all of them on every visit. A new deploy gets new filenames.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
