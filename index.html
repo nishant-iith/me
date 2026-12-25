@@ -4,35 +4,67 @@
 <head>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Nishant" />
-  <meta name="description" content="Nishant Verma - Software Engineer at DP World. B.Tech from IIT Hyderabad with experience at Goldman Sachs. Portfolio showcasing projects, skills, and blog." />
-  
+  <meta name="description" content="Nishant Verma - backend software engineer at DP World working in Java and Spring Boot. B.Tech from IIT Hyderabad, previously at Goldman Sachs. Projects, experience and blog." />
+
   <!-- SEO Meta Tags -->
   <meta name="author" content="Nishant Verma" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#09090b" />
   <meta name="color-scheme" content="dark" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-  
-  <!-- Default Open Graph (overridden by react-helmet-async per route) -->
+  <link rel="canonical" href="https://nishant-sde.pages.dev/" />
+
+  <!-- Social preview (crawlers read these from the HTML; react-helmet updates them per route after load) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nishant Verma Portfolio" />
   <meta property="og:locale" content="en_US" />
-  
-  <!-- Content Security Policy -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://blog-proxy.iith-nishant.workers.dev https://github-contributions-api.jogruber.de https://alfa-leetcode-api.onrender.com https://codeforces.com https://view-counter.iith-nishant.workers.dev https://chatbot-api.iith-nishant.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
-  
-  <title>Nishant Verma | Software Engineer</title>
+  <meta property="og:title" content="Nishant Verma - Backend Software Engineer (Java, Spring Boot)" />
+  <meta property="og:description" content="Backend software engineer at DP World working in Java and Spring Boot. B.Tech from IIT Hyderabad, previously at Goldman Sachs." />
+  <meta property="og:url" content="https://nishant-sde.pages.dev/" />
+  <meta property="og:image" content="https://nishant-sde.pages.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Nishant Verma - backend software engineer, Java and Spring Boot, IIT Hyderabad" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nishant Verma - Backend Software Engineer (Java, Spring Boot)" />
+  <meta name="twitter:description" content="Backend software engineer at DP World working in Java and Spring Boot. B.Tech from IIT Hyderabad, previously at Goldman Sachs." />
+  <meta name="twitter:image" content="https://nishant-sde.pages.dev/og-image.png" />
+  <meta name="twitter:creator" content="@nishant_iith" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Nishant Verma",
+      "url": "https://nishant-sde.pages.dev",
+      "image": "https://nishant-sde.pages.dev/og-image.png",
+      "email": "iith.nishant@gmail.com",
+      "jobTitle": "Software Development Engineer",
+      "worksFor": { "@type": "Organization", "name": "DP World" },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "IIT Hyderabad", "sameAs": "https://www.iith.ac.in" },
+      "knowsAbout": ["Java", "Spring Boot", "Backend Engineering", "Distributed Systems", "PostgreSQL", "C++"],
+      "sameAs": [
+        "https://github.com/nishant-iith",
+        "https://linkedin.com/in/nishant-iith",
+        "https://codeforces.com/profile/so-called-iitian"
+      ]
+    }
+  </script>
+
+  <!-- Content Security Policy: no inline/eval script execution. Inline styles stay allowed for React style props. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://blog-proxy.iith-nishant.workers.dev https://github-contributions-api.jogruber.de https://alfa-leetcode-api.onrender.com https://codeforces.com https://view-counter.iith-nishant.workers.dev https://chatbot-api.iith-nishant.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>Nishant Verma | Backend Software Engineer</title>
 
   <!-- Preconnect to critical origins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
   <!-- Font loading with display=swap for non-blocking render -->
   <link
@@ -43,10 +75,11 @@
   <link rel="dns-prefetch" href="https://blog-proxy.iith-nishant.workers.dev">
   <link rel="dns-prefetch" href="https://github-contributions-api.jogruber.de">
   <link rel="dns-prefetch" href="https://view-counter.iith-nishant.workers.dev">
+  <!--PRERENDER_HEAD-->
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"><!--PRERENDER_BODY--></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
