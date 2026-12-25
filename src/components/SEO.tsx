@@ -34,11 +34,11 @@ export function BreadcrumbSEO({ items }: { items: BreadcrumbItem[] }) {
 }
 
 const BASE_URL = import.meta.env.VITE_BASE_URL ?? 'https://nishant-sde.pages.dev';
-const DEFAULT_IMAGE = `${BASE_URL}/favicon.svg`;
+const DEFAULT_IMAGE = `${BASE_URL}/og-image.png`;
 
 export function SEO({
   title = 'Nishant Verma - Software Engineer',
-  description = 'Personal portfolio of Nishant Verma - Software Engineer at DP World, IIT Hyderabad graduate. Showcasing projects, skills, and experience.',
+  description = 'Personal portfolio of Nishant Verma - backend software engineer at DP World working in Java and Spring Boot, IIT Hyderabad graduate. Showcasing projects, skills, and experience.',
   pathname = '',
   image = DEFAULT_IMAGE,
   type = 'website',
@@ -99,7 +99,7 @@ export const HomeSEO = () => (
         "@type": "Person",
         "name": "Nishant Verma",
         "url": "https://nishant-sde.pages.dev",
-        "email": "nishant.iith@gmail.com",
+        "email": "iith.nishant@gmail.com",
         "image": "https://nishant-sde.pages.dev/og-image.png",
         "jobTitle": "Software Development Engineer",
         "worksFor": { "@type": "Organization", "name": "DP World" },
@@ -110,7 +110,7 @@ export const HomeSEO = () => (
           "https://linkedin.com/in/nishant-iith",
           "https://codeforces.com/profile/so-called-iitian"
         ],
-        "knowsAbout": ["Software Engineering", "Competitive Programming", "Web Development", "Machine Learning", "React", "TypeScript", "Node.js", "C++", "Python"],
+        "knowsAbout": ["Java", "Spring Boot", "Backend Engineering", "Distributed Systems", "Competitive Programming", "C++", "Python"],
         "description": "Software Engineer at DP World. B.Tech from IIT Hyderabad with experience at Goldman Sachs."
       })}</script>
       <script type="application/ld+json">{JSON.stringify({
