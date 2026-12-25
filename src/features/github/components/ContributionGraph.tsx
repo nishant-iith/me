@@ -142,26 +142,23 @@ const ContributionGraph = () => {
             </div>
 
             {/* Calendar Container - Scrollable on mobile */}
-            <div className="relative border border-zinc-800/50 bg-zinc-900/20 backdrop-blur-sm rounded-xl p-4 overflow-x-auto group">
-                {/* Month Labels */}
-                <div className="relative h-6 mb-1">
-                    <svg viewBox={`0 0 ${53 * 13} 15`} className="w-full min-w-[689px] h-full block">
-                        {monthLabels.map((m) => (
-                            <text
-                                key={`${m.weekIndex}-${m.month}`}
-                                x={m.weekIndex * 13}
-                                y="12"
-                                className="text-[10px] font-mono fill-zinc-500 font-medium"
-                            >
-                                {m.month}
-                            </text>
-                        ))}
-                    </svg>
+            <div className="relative border border-zinc-800/50 bg-zinc-900/20 backdrop-blur-sm rounded-xl p-3 sm:p-4 overflow-hidden group">
+                {/* Month Labels - positioned by percentage so they track the grid at any width */}
+                <div className="relative h-4 mb-1">
+                    {monthLabels.map((m, i) => (
+                        <span
+                            key={`${m.weekIndex}-${m.month}`}
+                            className={`absolute top-0 text-[10px] font-mono text-zinc-500 font-medium ${i % 2 === 1 ? 'hidden sm:inline' : ''}`}
+                            style={{ left: `${(m.weekIndex / 53) * 100}%` }}
+                        >
+                            {m.month}
+                        </span>
+                    ))}
                 </div>
 
                 {/* Heatmap Grid */}
                 {isLoading ? (
-                    <div className="h-[91px] min-w-[689px] flex items-center justify-center">
+                    <div className="h-[91px] w-full flex items-center justify-center">
                         <div className="flex gap-[3px]">
                             {Array.from({ length: 53 }).map((_, i) => (
                                 <div key={i} className="flex flex-col gap-[3px]">
@@ -177,8 +174,8 @@ const ContributionGraph = () => {
                         Unable to load data
                     </div>
                 ) : (
-                    <div className="overflow-x-auto pb-2 scrollbar-hide">
-                        <svg viewBox={`0 0 ${53 * 13} ${7 * 13}`} className="w-full min-w-[689px] h-auto block select-none">
+                    <div className="pb-2">
+                        <svg viewBox={`0 0 ${53 * 13} ${7 * 13}`} className="w-full h-auto block select-none">
                             {weeks.map((week, w) => (
                                 <g key={w} transform={`translate(${w * 13}, 0)`}>
                                     {week.days.map((day, d) => (
@@ -210,7 +207,7 @@ const ContributionGraph = () => {
 
                 {/* Legend */}
                 {/* Footer: Stats & Legend */}
-                <div className="flex items-end justify-between mt-2">
+                <div className="flex flex-wrap items-end justify-between gap-y-2 mt-2">
                     {/* Stats Display (Left) */}
                     <div className="flex items-baseline gap-2">
                         <span className="text-xl font-bold font-doto text-zinc-100 tracking-tight">
@@ -227,12 +224,12 @@ const ContributionGraph = () => {
                     </div>
 
                     {/* Legend (Right) */}
-                    <div className="flex items-center gap-2">
-                        <span className="text-[10px] font-mono text-zinc-600">Less</span>
+                    <div className="flex items-center gap-1.5 sm:gap-2">
+                        <span className="text-[10px] font-mono text-zinc-400">Less</span>
                         {levels.map((color, i) => (
                             <div key={i} className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: color }} />
                         ))}
-                        <span className="text-[10px] font-mono text-zinc-600">More</span>
+                        <span className="text-[10px] font-mono text-zinc-400">More</span>
                     </div>
                 </div>
 
