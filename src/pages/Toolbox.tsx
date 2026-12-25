@@ -57,7 +57,7 @@ export default function Toolbox() {
                     />
                     <ToolItem
                         name="Antigravity"
-                        description="My primary AI coding assistant. Powerful, agentic, and deeply integrated into my workflow."
+                        description="Agentic coding assistant I used while it was in early access. I now run most day-to-day work through my own Pi setup."
                         icon={<Box size={24} />}
                         tag="AI Agent"
                     />
@@ -87,7 +87,7 @@ export default function Toolbox() {
                     />
                     <ToolItem
                         name="OpenCode"
-                        description="Open-source collaboration platform for hackathons and community-driven development."
+                        description="Open-source terminal coding agent: provider-agnostic models, sessions, and a plugin surface I keep extending."
                         icon={<Layout size={24} />}
                         tag="Platform"
                     />
@@ -105,8 +105,8 @@ export default function Toolbox() {
                         tag="Frontend"
                     />
                     <ToolItem
-                        name="Node.js & Express"
-                        description="Fast, event-driven backend services with a massive ecosystem of middleware."
+                        name="Java & Spring Boot"
+                        description="My day-to-day backend stack: typed services, dependency injection, and REST APIs that hold up under load."
                         icon={<Cpu size={24} />}
                         tag="Backend"
                     />
@@ -130,16 +130,10 @@ export default function Toolbox() {
                 <SectionTitle title="COMPUTERS & HARDWARE" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <ToolItem
-                        name="MacBook Pro M1 Pro"
-                        description="Primary powerhouse for development. Insane efficiency, battery life, and Unix-based stability."
+                        name="HP 15s (i5 12th Gen, 16 GB)"
+                        description="Primary workstation: Windows, WSL, and an SSH setup I can reach from anywhere to keep long-running agent sessions alive."
                         icon={<Monitor size={24} />}
                         tag="System"
-                    />
-                    <ToolItem
-                        name="HP Laptop (i7 13th Gen)"
-                        description="Secondary workstation for Windows-specific tasks, testing, and multi-threaded processing."
-                        icon={<Cpu size={24} />}
-                        tag="Workstation"
                     />
                 </div>
             </section>
