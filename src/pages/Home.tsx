@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Github, ExternalLink, ChevronDown, Linkedin, Twitter, BadgeCheck, Briefcase, GraduationCap } from 'lucide-react';
+import { Github, ExternalLink, ChevronDown, Linkedin, Twitter, BadgeCheck, Briefcase, GraduationCap, FileText, Mail } from 'lucide-react';
 import VisitorCounter from '~components/VisitorCounter';
 import { PatternDivider, SectionTitle } from '~components/SharedLayout';
 import ContributionGraph from '@/features/github/components/ContributionGraph';
@@ -27,9 +27,32 @@ const Home = () => {
                             </h1>
                             <BadgeCheck className="text-black fill-zinc-100" size={32} />
                         </div>
+                        <p className="font-mono text-base text-zinc-100">
+                            Backend Software Engineer
+                        </p>
+                        <p className="font-mono text-xs text-zinc-400">
+                            Java / Spring Boot · IIT Hyderabad &apos;26
+                        </p>
                         <TypewriterEffect
-                            words={["Based in Hyderabad, India", "Software Engineer", "SDE @ DP World"]}
+                            words={["Based in Hyderabad, India", "Building backend systems in Java", "SDE @ DP World"]}
                         />
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                            <a
+                                href="/resume.pdf"
+                                download="Nishant_IITH.pdf"
+                                className="inline-flex items-center gap-2 px-3 py-1.5 border border-dashed border-zinc-700 rounded bg-zinc-900/40 font-mono text-xs text-zinc-200 hover:border-zinc-500 hover:text-white transition-colors"
+                            >
+                                <FileText size={14} className="text-zinc-400" />
+                                Resume
+                            </a>
+                            <a
+                                href="mailto:iith.nishant@gmail.com"
+                                className="inline-flex items-center gap-2 px-3 py-1.5 border border-dashed border-zinc-700 rounded bg-zinc-900/40 font-mono text-xs text-zinc-200 hover:border-zinc-500 hover:text-white transition-colors"
+                            >
+                                <Mail size={14} className="text-zinc-400" />
+                                Contact
+                            </a>
+                        </div>
                     </div>
 
                     {/* Social Links + Visitor Counter - Stacked */}
@@ -37,7 +60,7 @@ const Home = () => {
                         <div className="flex items-center gap-4 border border-dashed border-zinc-800 p-3 rounded-lg bg-zinc-900/20 backdrop-blur-sm">
                             <SocialLink href="https://github.com/nishant-iith" icon={<Github size={20} />} />
                             <SocialLink href="https://linkedin.com/in/nishant-iith" icon={<Linkedin size={20} />} />
-                            <SocialLink href="https://twitter.com" icon={<Twitter size={20} />} />
+                            <SocialLink href="https://x.com/nishant_iith" icon={<Twitter size={20} />} />
                         </div>
                         <VisitorCounter />
                     </div>
@@ -110,23 +133,23 @@ const Home = () => {
             {/* PATTERN DIVIDER - After Education */}
             <PatternDivider />
 
-            {/* PROJECTS SECTION - Grid 2 columns */}
+            {/* PROJECTS SECTION - Grid 2 columns, newest work first */}
             <section className="flex flex-col gap-8">
                 <SectionTitle title="PROJECTS" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <ProjectCard
-                        title="Data Structures Analysis"
-                        status="RESEARCH"
-                        desc="Comparative analysis of BST, AVL Trees, and Hashing for efficient storage and retrieval operations. Benchmarked performance with C/C++ implementations."
-                        tags={['C++', 'C', 'Algorithms']}
-                        href="https://github.com/nishant-iith/data-structure-project"
+                        title="pi-rc"
+                        status="DEV TOOLING"
+                        desc="A minimal native Pi setup: footer, context budgets, independent skills, and clarification. My daily coding-agent configuration, built and maintained in TypeScript."
+                        tags={['TypeScript', 'Pi', 'Tooling']}
+                        href="https://github.com/nishant-iith/pi-rc"
                     />
                     <ProjectCard
-                        title="Job Scheduler"
-                        status="SYSTEMS"
-                        desc="Advanced CPU job scheduling simulator with FCFS, SJF, Round Robin, and Priority algorithms. Features interactive CLI and performance metrics visualization."
-                        tags={['C++', 'OS', 'Algorithms']}
-                        href="https://github.com/nishant-iith/job-scheduler"
+                        title="pi-dev-learn"
+                        status="AI / LEARNING"
+                        desc="Pi-native developer learning: study a codebase, understand its flows, then practise with MCQs and short answers."
+                        tags={['TypeScript', 'Pi', 'Learning']}
+                        href="https://github.com/nishant-iith/pi-dev-learn"
                     />
                     <ProjectCard
                         title="Portfolio Website"
@@ -136,11 +159,23 @@ const Home = () => {
                         href="https://github.com/nishant-iith/me"
                     />
                     <ProjectCard
+                        title="Job Scheduler"
+                        status="SYSTEMS"
+                        desc="Advanced CPU job scheduling simulator with FCFS, SJF, Round Robin, and Priority algorithms. Features interactive CLI and performance metrics visualization."
+                        tags={['C++', 'OS', 'Algorithms']}
+                        href="https://github.com/nishant-iith/job-scheduler"
+                    />
+                    <ProjectCard
+                        title="Data Structures Analysis"
+                        status="RESEARCH"
+                        desc="Comparative analysis of BST, AVL Trees, and Hashing for efficient storage and retrieval operations, built for a course project under Prof. Maria Francis."
+                        tags={['C++', 'C', 'Algorithms']}
+                    />
+                    <ProjectCard
                         title="ML Library"
                         status="ML / CPP"
                         desc="Machine learning library built from scratch in C++. Implements Linear/Logistic Regression, K-Means, and Decision Trees with custom Matrix class."
                         tags={['C++', 'ML', 'Linear Algebra']}
-                        href="https://github.com/nishant-iith/Machine_Learning_Library"
                     />
                 </div>
             </section>
@@ -193,7 +228,7 @@ const EducationItem = ({ school, degree, period, grade, logo, courses = {} }: Ed
                         <h4 className={`font-mono text-sm font-bold transition-colors ${isOpen ? 'text-zinc-100' : 'text-zinc-200 group-hover:text-zinc-100'}`}>
                             {school}
                         </h4>
-                        <span className="font-mono text-xs text-zinc-600 tabular-nums">{period}</span>
+                        <span className="font-mono text-xs text-zinc-400 tabular-nums">{period}</span>
                     </div>
                     <div className="text-xs text-blue-400 font-mono mt-0.5">{degree}</div>
                     <div className="mt-2 flex items-center gap-3">
@@ -498,7 +533,7 @@ const ExperienceItem = ({ role, company, period, description, tags, logo }: Expe
                         <h4 className={`font-mono text-sm font-bold transition-colors ${isOpen ? 'text-zinc-100' : 'text-zinc-400 group-hover:text-zinc-300'}`}>
                             {role}
                         </h4>
-                        <span className="font-mono text-xs text-zinc-600 tabular-nums">{period}</span>
+                        <span className="font-mono text-xs text-zinc-400 tabular-nums">{period}</span>
                     </div>
                     <div className="text-xs text-blue-400 font-mono mt-0.5">{company}</div>
                 </button>
@@ -508,8 +543,8 @@ const ExperienceItem = ({ role, company, period, description, tags, logo }: Expe
                         {/* Description as Bullet Points */}
                         <ul className="flex flex-col gap-1.5 mb-4 list-none">
                             {Array.isArray(description) ? description.map((item: string) => (
-                                <li key={item} className="font-mono text-zinc-400 text-[11px] leading-relaxed flex items-start gap-2">
-                                    <span className="mt-1.5 min-w-[3px] min-h-[3px] w-[3px] h-[3px] bg-zinc-600 rounded-full block"></span>
+                                <li key={item} className="font-mono text-zinc-300 text-[13px] sm:text-sm leading-relaxed flex items-start gap-2">
+                                    <span className="mt-2 min-w-[3px] min-h-[3px] w-[3px] h-[3px] bg-zinc-500 rounded-full block"></span>
                                     {item}
                                 </li>
                             )) : (
@@ -520,7 +555,7 @@ const ExperienceItem = ({ role, company, period, description, tags, logo }: Expe
                             {tags && tags.map((tag: string) => (
                                 <span
                                     key={tag}
-                                    className="font-mono text-[10px] px-1.5 py-0.5 bg-zinc-900/50 border border-zinc-800 text-zinc-500 rounded hover:border-zinc-700 hover:text-zinc-300 transition-colors cursor-default"
+                                    className="font-mono text-[11px] px-1.5 py-0.5 bg-zinc-900/50 border border-zinc-800 text-zinc-400 rounded hover:border-zinc-700 hover:text-zinc-200 transition-colors cursor-default"
                                 >
                                     {tag}
                                 </span>
@@ -538,16 +573,11 @@ interface ProjectCardProps {
     status: string;
     desc: string;
     tags: string[];
-    href: string;
+    href?: string;
 }
 
-const ProjectCard = ({ title, status, desc, tags, href }: ProjectCardProps) => (
-    <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group block h-full"
-    >
+const ProjectCard = ({ title, status, desc, tags, href }: ProjectCardProps) => {
+    const body = (
         <div className="h-full border border-dashed border-zinc-800 rounded-lg p-1 bg-black/20 hover:bg-white/[0.02] hover:border-zinc-600 transition-all duration-300 flex flex-col">
             {/* Browser Mockup Header */}
             <div className="h-6 border-b border-dashed border-zinc-800 flex items-center px-3 gap-1.5 bg-zinc-900/20 rounded-t-lg">
@@ -578,11 +608,26 @@ const ProjectCard = ({ title, status, desc, tags, href }: ProjectCardProps) => (
                             </span>
                         ))}
                     </div>
-                    <ExternalLink size={14} className="text-zinc-600 group-hover:text-white transition-colors" />
+                    {href && <ExternalLink size={14} className="text-zinc-600 group-hover:text-white transition-colors" />}
                 </div>
             </div>
         </div>
-    </a>
-);
+    );
+
+    if (!href) {
+        return <div className="group block h-full">{body}</div>;
+    }
+
+    return (
+        <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block h-full"
+        >
+            {body}
+        </a>
+    );
+};
 
 export default Home;
