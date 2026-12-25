@@ -111,13 +111,13 @@ export default function About() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         {/* Left: Contact buttons */}
                         <div className="flex flex-wrap gap-2">
-                            <a href="mailto:nishant.iith@gmail.com" aria-label="Send email to Nishant" className="group relative flex items-center gap-2 px-3 py-1.5 border-zinc-800 bg-black/10 hover:bg-white/[0.03] hover:border-zinc-600 transition-all overflow-hidden">
+                            <a href="mailto:iith.nishant@gmail.com" aria-label="Send email to Nishant" className="group relative flex items-center gap-2 px-3 py-1.5 border-zinc-800 bg-black/10 hover:bg-white/[0.03] hover:border-zinc-600 transition-all overflow-hidden">
                                 <div className="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-zinc-700 opacity-40 group-hover:opacity-100 group-hover:border-white/50 transition-all"></div>
                                 <div className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-zinc-700 opacity-40 group-hover:opacity-100 group-hover:border-white/50 transition-all"></div>
                                 <Mail size={14} className="text-zinc-600 group-hover:text-white transition-colors" />
                                 <span className="font-mono text-xs text-zinc-500 group-hover:text-white transition-colors">Email</span>
                             </a>
-                            <a href="https://twitter.com/nishant_iith" target="_blank" rel="noopener noreferrer" aria-label="Open Twitter profile" className="group relative flex items-center gap-2 px-3 py-1.5 border-zinc-800 bg-black/10 hover:bg-white/[0.03] hover:border-zinc-600 transition-all overflow-hidden">
+                            <a href="https://x.com/nishant_iith" target="_blank" rel="noopener noreferrer" aria-label="Open Twitter profile" className="group relative flex items-center gap-2 px-3 py-1.5 border-zinc-800 bg-black/10 hover:bg-white/[0.03] hover:border-zinc-600 transition-all overflow-hidden">
                                 <div className="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-zinc-700 opacity-40 group-hover:opacity-100 group-hover:border-white/50 transition-all"></div>
                                 <div className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-zinc-700 opacity-40 group-hover:opacity-100 group-hover:border-white/50 transition-all"></div>
                                 <Twitter size={14} className="text-zinc-600 group-hover:text-white transition-colors" />
